@@ -1,0 +1,71 @@
+run,appliance,tp,fp,fn,support,precision,recall,f1
+labels_only,Bathroom_GFI,4,0,0,4,1.0,1.0,1.0
+labels_only,Dishwasher,4,0,0,4,1.0,1.0,1.0
+labels_only,Electronics,6,0,0,6,1.0,1.0,1.0
+labels_only,Kitchen_outlets,4,0,0,4,1.0,1.0,1.0
+labels_only,Lighting,4,0,0,4,1.0,1.0,1.0
+labels_only,Microwave,4,0,0,4,1.0,1.0,1.0
+labels_only,Oven,8,0,0,8,1.0,1.0,1.0
+labels_only,Refrigerator,8,0,0,8,1.0,1.0,1.0
+labels_only,Washer_dryer,8,0,0,8,1.0,1.0,1.0
+labels_only,micro avg,50,0,0,50,1.0,1.0,1.0
+end_to_end_clean,Bathroom_GFI,4,0,0,4,1.0,1.0,1.0
+end_to_end_clean,Dishwasher,4,0,0,4,1.0,1.0,1.0
+end_to_end_clean,Electronics,6,0,0,6,1.0,1.0,1.0
+end_to_end_clean,Kitchen_outlets,4,0,0,4,1.0,1.0,1.0
+end_to_end_clean,Lighting,4,0,0,4,1.0,1.0,1.0
+end_to_end_clean,Microwave,4,0,0,4,1.0,1.0,1.0
+end_to_end_clean,Oven,8,0,0,8,1.0,1.0,1.0
+end_to_end_clean,Refrigerator,8,0,0,8,1.0,1.0,1.0
+end_to_end_clean,Washer_dryer,8,0,0,8,1.0,1.0,1.0
+end_to_end_clean,micro avg,50,0,0,50,1.0,1.0,1.0
+p_only_signature_clean,Bathroom_GFI,4,1,0,4,0.8,1.0,0.889
+p_only_signature_clean,Dishwasher,4,0,0,4,1.0,1.0,1.0
+p_only_signature_clean,Electronics,5,0,1,6,1.0,0.833,0.909
+p_only_signature_clean,Kitchen_outlets,4,2,0,4,0.667,1.0,0.8
+p_only_signature_clean,Lighting,3,0,1,4,1.0,0.75,0.857
+p_only_signature_clean,Microwave,3,0,1,4,1.0,0.75,0.857
+p_only_signature_clean,Oven,8,0,0,8,1.0,1.0,1.0
+p_only_signature_clean,Refrigerator,8,1,0,8,0.889,1.0,0.941
+p_only_signature_clean,Washer_dryer,7,0,1,8,1.0,0.875,0.933
+p_only_signature_clean,micro avg,46,4,4,50,0.92,0.92,0.92
+redd_rf_clean,Bathroom_GFI,0,8,4,4,0.0,0.0,
+redd_rf_clean,Dishwasher,1,7,3,4,0.125,0.25,0.167
+redd_rf_clean,Electronics,0,0,6,6,,0.0,
+redd_rf_clean,Kitchen_outlets,0,4,4,4,0.0,0.0,
+redd_rf_clean,Lighting,0,6,4,4,0.0,0.0,
+redd_rf_clean,Microwave,0,1,4,4,0.0,0.0,
+redd_rf_clean,Oven,0,0,8,8,,0.0,
+redd_rf_clean,Refrigerator,1,6,7,8,0.143,0.125,0.133
+redd_rf_clean,Washer_dryer,7,5,1,8,0.583,0.875,0.7
+redd_rf_clean,micro avg,9,37,41,50,0.196,0.18,0.187
+end_to_end_noisy,Bathroom_GFI,4,0,0,4,1.0,1.0,1.0
+end_to_end_noisy,Dishwasher,4,0,0,4,1.0,1.0,1.0
+end_to_end_noisy,Electronics,6,0,0,6,1.0,1.0,1.0
+end_to_end_noisy,Kitchen_outlets,4,0,0,4,1.0,1.0,1.0
+end_to_end_noisy,Lighting,4,0,0,4,1.0,1.0,1.0
+end_to_end_noisy,Microwave,4,0,0,4,1.0,1.0,1.0
+end_to_end_noisy,Oven,8,0,0,8,1.0,1.0,1.0
+end_to_end_noisy,Refrigerator,8,0,0,8,1.0,1.0,1.0
+end_to_end_noisy,Washer_dryer,8,0,0,8,1.0,1.0,1.0
+end_to_end_noisy,micro avg,50,0,0,50,1.0,1.0,1.0
+p_only_signature_noisy,Bathroom_GFI,4,1,0,4,0.8,1.0,0.889
+p_only_signature_noisy,Dishwasher,4,0,0,4,1.0,1.0,1.0
+p_only_signature_noisy,Electronics,5,0,1,6,1.0,0.833,0.909
+p_only_signature_noisy,Kitchen_outlets,4,2,0,4,0.667,1.0,0.8
+p_only_signature_noisy,Lighting,3,0,1,4,1.0,0.75,0.857
+p_only_signature_noisy,Microwave,3,0,1,4,1.0,0.75,0.857
+p_only_signature_noisy,Oven,8,0,0,8,1.0,1.0,1.0
+p_only_signature_noisy,Refrigerator,8,1,0,8,0.889,1.0,0.941
+p_only_signature_noisy,Washer_dryer,7,0,1,8,1.0,0.875,0.933
+p_only_signature_noisy,micro avg,46,4,4,50,0.92,0.92,0.92
+redd_rf_noisy,Bathroom_GFI,0,8,4,4,0.0,0.0,
+redd_rf_noisy,Dishwasher,0,14,4,4,0.0,0.0,
+redd_rf_noisy,Electronics,0,0,6,6,,0.0,
+redd_rf_noisy,Kitchen_outlets,0,5,4,4,0.0,0.0,
+redd_rf_noisy,Lighting,0,2,4,4,0.0,0.0,
+redd_rf_noisy,Microwave,0,1,4,4,0.0,0.0,
+redd_rf_noisy,Oven,0,0,8,8,,0.0,
+redd_rf_noisy,Refrigerator,1,3,7,8,0.25,0.125,0.167
+redd_rf_noisy,Washer_dryer,7,5,1,8,0.583,0.875,0.7
+redd_rf_noisy,micro avg,8,38,42,50,0.174,0.16,0.167
