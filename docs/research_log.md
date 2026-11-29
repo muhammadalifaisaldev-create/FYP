@@ -14,7 +14,7 @@ steady-state differential features, classify the appliance, evaluate honestly.
 ## Method
 1. **Grid**: mains1+mains2 on a 1 s grid (forward-fill ≤ 2 s, else NaN). Sub-meters forward-filled ≤ 8 s;
    channels with the same label summed.
-2. **Detector** (`nilm/events.py`): a sample is steady when a `window`-sample window around it has
+2. **Detector** (`nilm/detector.py`, formerly `nilm/events.py`): a sample is steady when a `window`-sample window around it has
    range ≤ max(`tol_abs`, `tol_rel`·P) and no jump to its neighbour exceeds that tolerance. Steady
    segments are separated by transitions; consecutive segments whose medians differ by ≥ 30 W give
    an event. No event across NaN gaps; transitions longer than 30 s are ignored.

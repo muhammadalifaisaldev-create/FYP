@@ -8,7 +8,7 @@ import numpy as np
 import pandas as pd
 
 from . import plots
-from .events import detect_events, check_windows_exclude_transition
+from .detector import detect_events, check_windows_exclude_transition
 from .synthetic import make_synthetic
 
 

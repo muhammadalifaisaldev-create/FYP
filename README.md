@@ -25,11 +25,12 @@ sandbox, so the unmodified `low_freq` files are fetched from a public GitHub mir
 | Path | What |
 |---|---|
 | `nilm/data.py` | download + load REDD onto a 1 s grid, data-quality report |
-| `nilm/events.py` | steady-state segmentation and event detector, window-exclusion check |
+| `nilm/detector.py` | steady-state segmentation and event detector (P, and P+Q via `detect_pq`), window-exclusion check |
+| `nilm/classifier.py` | appliance classifiers: RF factory + comparison models, predict-with-confidence, ΔP/ΔQ `SignatureClassifier` |
 | `nilm/synthetic.py` | synthetic signal with known ON/OFF transitions |
 | `nilm/groundtruth.py` | sub-meter ground-truth events, event matching, detection P/R/F1 |
 | `nilm/features.py` | steady-state differential + transient features |
-| `nilm/pipeline.py` | per-house experiment: chronological split, detector tuning (train only), RF/kNN/baseline, leakage checks, cross-house test |
+| `nilm/pipeline.py` | per-house experiment: chronological split, detector tuning (train only), model evaluation, leakage checks, cross-house test |
 | `nilm/plots.py`, `nilm/report.py` | figures, metric tables, `results/` writer |
 | `notebooks/nilm_pipeline.ipynb` | the complete, executed pipeline with outputs |
 | `scripts/run_pipeline.py` | same pipeline from the command line, writes `results/` |

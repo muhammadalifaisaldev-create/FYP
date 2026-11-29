@@ -19,7 +19,7 @@ import numpy as np
 import pandas as pd
 import sklearn
 
-from .events import DetectorParams
+from .detector import DetectorParams
 from .features import ALL_FEATURES
 
 FORMAT_VERSION = 1

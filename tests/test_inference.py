@@ -2,7 +2,7 @@ import numpy as np
 import pandas as pd
 from sklearn.ensemble import RandomForestClassifier
 
-from nilm.events import DetectorParams, detect_events
+from nilm.detector import DetectorParams, detect_events
 from nilm.features import ALL_FEATURES, event_features
 from nilm.inference import load_aggregate_csv, predict, track_states
 from nilm.model import load_model, save_model

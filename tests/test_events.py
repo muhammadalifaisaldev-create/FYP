@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from nilm.events import DetectorParams, detect_events, check_windows_exclude_transition
+from nilm.detector import DetectorParams, detect_events, check_windows_exclude_transition
 from nilm.synthetic import make_synthetic
 
 

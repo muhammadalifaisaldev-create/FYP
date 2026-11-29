@@ -13,11 +13,10 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from .events import detect_events
+from .classifier import UNKNOWN, predict_with_confidence  # noqa: F401  (UNKNOWN re-exported)
+from .detector import detect_events
 from .features import event_features
 from .model import detector_params
-
-UNKNOWN = "unknown"
 
 
 # --------------------------------------------------------------------------- input
@@ -64,12 +63,7 @@ def classify_events(agg: pd.Series, bundle: dict, min_confidence: float = 0.0) -
     if len(ev) == 0:
         return pd.DataFrame(columns=cols)
     X = event_features(p, ev)[bundle["features"]]
-    model = bundle["model"]
-    proba = model.predict_proba(X)
-    best = proba.argmax(axis=1)
-    conf = proba[np.arange(len(best)), best]
-    app = np.asarray(model.classes_, dtype=object)[best]
-    app[conf < min_confidence] = UNKNOWN
+    app, conf = predict_with_confidence(bundle["model"], X, min_confidence)
     out = pd.DataFrame({
         "time": pd.to_datetime(ev.t.to_numpy(), unit="s"),
         "t": ev.t.to_numpy(),

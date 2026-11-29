@@ -1,8 +1,8 @@
 import pandas as pd
 
-from nilm.events import DetectorParams
-from nilm.labelled_events import (SignatureClassifier, detect_pq, match_events,
-                                  rebuild_series, score)
+from nilm.classifier import SignatureClassifier
+from nilm.detector import DetectorParams, detect_pq
+from nilm.labelled_events import match_events, rebuild_series, score
 
 
 def _events():

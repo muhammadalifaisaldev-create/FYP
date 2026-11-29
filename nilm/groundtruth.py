@@ -5,7 +5,7 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
-from .events import DetectorParams, detect_events
+from .detector import DetectorParams, detect_events
 
 # Sub-meters are clean (one load per channel), so the same detector is used,
 # with a looser relative tolerance for motor/heater drift and a 7 s steady

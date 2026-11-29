@@ -46,7 +46,7 @@ import numpy as np, pandas as pd
 import matplotlib.pyplot as plt
 from IPython.display import Image, display
 from nilm.data import download_redd, load_house
-from nilm.events import DetectorParams, detect_events, check_windows_exclude_transition
+from nilm.detector import DetectorParams, detect_events, check_windows_exclude_transition
 from nilm.synthetic import make_synthetic
 from nilm.groundtruth import GT_PARAMS, ground_truth_events, match_events, detection_scores
 from nilm.features import event_features, STEADY_FEATURES, TRANSIENT_FEATURES, ALL_FEATURES

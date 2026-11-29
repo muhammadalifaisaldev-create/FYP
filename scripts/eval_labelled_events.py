@@ -26,9 +26,10 @@ sys.path.insert(0, str(ROOT))
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 
-from nilm.events import DetectorParams  # noqa: E402
-from nilm.labelled_events import (SignatureClassifier, detect_pq, load_labelled_events,  # noqa: E402
-                                  match_events, rebuild_series, score, split_label, summary_row)
+from nilm.classifier import SignatureClassifier, split_label  # noqa: E402
+from nilm.detector import DetectorParams, detect_pq  # noqa: E402
+from nilm.labelled_events import (load_labelled_events, match_events, rebuild_series, score,  # noqa: E402
+                                  summary_row)
 
 
 def per_appliance(true_sets, pred_sets, name):

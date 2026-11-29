@@ -6,16 +6,12 @@ import itertools
 
 import numpy as np
 import pandas as pd
-from sklearn.dummy import DummyClassifier
-from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import accuracy_score, confusion_matrix, f1_score, classification_report
-from sklearn.neighbors import KNeighborsClassifier
-from sklearn.pipeline import make_pipeline
-from sklearn.preprocessing import StandardScaler
 
+from .classifier import MAIN_MODEL, candidate_models, make_rf
 from .data import load_house
-from .events import DetectorParams, detect_events, check_windows_exclude_transition
-from .features import ALL_FEATURES, STEADY_FEATURES, event_features
+from .detector import DetectorParams, detect_events, check_windows_exclude_transition
+from .features import ALL_FEATURES, event_features
 from .groundtruth import GT_PARAMS, detection_scores, ground_truth_events, match_events  # noqa: F401
 
 TUNING_GRID = {"window": [3, 5], "tol_abs": [5.0, 10.0, 20.0], "tol_rel": [0.01, 0.02, 0.04]}
@@ -117,14 +113,7 @@ def run_house(house: int, frac: float = 0.7, buffer_s: int = 600, seed: int = 0,
     }
     windows_check = check_windows_exclude_transition(ev)
 
-    models = {
-        "RF steady+transient": (RandomForestClassifier(n_estimators=300, class_weight="balanced",
-                                                       random_state=seed, n_jobs=-1), ALL_FEATURES),
-        "RF steady-state only": (RandomForestClassifier(n_estimators=300, class_weight="balanced",
-                                                        random_state=seed, n_jobs=-1), STEADY_FEATURES),
-        "kNN (k=5) steady-state": (make_pipeline(StandardScaler(), KNeighborsClassifier(5)), STEADY_FEATURES),
-        "Majority class": (DummyClassifier(strategy="most_frequent"), STEADY_FEATURES),
-    }
+    models = candidate_models(seed)
     model_scores, preds = {}, {}
     for name, (m, cols) in models.items():
         m.fit(tr[cols], tr.label)
@@ -133,7 +122,7 @@ def run_house(house: int, frac: float = 0.7, buffer_s: int = 600, seed: int = 0,
         model_scores[name] = {"accuracy": accuracy_score(te.label, yp),
                               "macro_f1": f1_score(te.label, yp, average="macro"),
                               "weighted_f1": f1_score(te.label, yp, average="weighted")}
-    main = "RF steady+transient"
+    main = MAIN_MODEL
     rf = models[main][0]
     classes = sorted(evaluable)
     te = te.assign(pred=preds[main])
@@ -175,7 +164,7 @@ def cross_house(results: dict, train_house: int = 1, seed: int = 0) -> pd.DataFr
         te = r["events"][r["events"].label != "unmatched"]
         shared = sorted(set(src["evaluable"]) & set(r["evaluable"]))
         a, b = tr[tr.label.isin(shared)], te[te.label.isin(shared)]
-        m = RandomForestClassifier(n_estimators=300, class_weight="balanced", random_state=seed, n_jobs=-1)
+        m = make_rf(seed)
         m.fit(a[ALL_FEATURES], a.label)
         yp = m.predict(b[ALL_FEATURES])
         rows.append({"train_house": train_house, "test_house": h, "classes": ", ".join(shared),
