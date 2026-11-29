@@ -1,0 +1,27 @@
+channel,type,nominal_power_w,on_events,complete_cycles,unmatched_off_events,energy_kwh
+Appliance 1,appliance,5322.2,116,111,0,33.976
+Appliance 2,appliance,214.9,422,375,0,26.752
+Appliance 3,appliance,1523.4,293,281,0,15.559
+Appliance 4,appliance,4072.7,28,24,0,13.457
+Appliance 5,appliance,1082.0,83,80,0,12.547
+Appliance 6,appliance,701.4,43,33,0,7.195
+Appliance 7,appliance,259.8,23,4,0,4.898
+Appliance 8,appliance,86.8,81,48,0,3.268
+Appliance 9,appliance,493.7,20,16,0,3.086
+Appliance 10,appliance,48.3,147,118,0,1.797
+Appliance 11,appliance,36.7,283,236,0,1.347
+Appliance 12,appliance,177.2,22,19,0,1.261
+Appliance 13,appliance,105.6,11,5,0,1.052
+Unidentified appliance 1,unidentified,2467.6,1,0,1,2.468
+Unidentified appliance 2,unidentified,35.2,0,0,80,0.0
+Unidentified appliance 3,unidentified,80.1,0,0,79,0.0
+Unidentified appliance 4,unidentified,173.3,0,0,43,0.0
+Unidentified appliance 5,unidentified,395.3,0,0,25,0.0
+Unidentified appliance 6,unidentified,127.8,0,0,18,0.0
+Unidentified appliance 7,unidentified,1547.9,0,0,15,0.0
+Unidentified appliance 8,unidentified,247.6,0,0,10,0.0
+Unidentified appliance 9,unidentified,525.7,0,0,10,0.0
+Unidentified appliance 10,unidentified,852.1,0,0,9,0.0
+Unidentified appliance 11,unidentified,3464.5,0,0,6,0.0
+Unidentified appliance 12,unidentified,8751.4,0,0,1,0.0
+Unidentified appliance 13,unidentified,5169.4,0,0,1,0.0

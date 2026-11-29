@@ -1,0 +1,23 @@
+{
+  "input": "data/redd_house1_events.csv",
+  "input_events_read": 3221,
+  "counts": {
+    "input_events": 3221,
+    "detected_load_channels": 26,
+    "appliance_channels": 13,
+    "unidentified_channels": 13,
+    "events_assigned_to_appliance_channels": 2922,
+    "events_assigned_to_unidentified_channels": 299,
+    "unmatched_off_events": 298,
+    "on_periods_closed_by_off_event": 1350,
+    "on_periods_closed_by_timeout": 127,
+    "on_periods_closed_by_repeat_on": 95
+  },
+  "estimated_energy_kwh": 128.7,
+  "measured_mains_energy_kwh": 167.7,
+  "aggregate_source_for_plot": "REDD house 1 mains (data/redd/house_1)",
+  "plot_window_utc": [
+    "2011-04-24 16:00:00",
+    "2011-04-24 22:00:00"
+  ]
+}
